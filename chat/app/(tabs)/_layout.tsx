@@ -1,45 +1,32 @@
-import { Tabs } from 'expo-router';
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import ContactsScreen from "./index";
+import ChatScreen from "./chat";
 import React from 'react';
-import { Platform } from 'react-native';
+import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import Entypo from '@expo/vector-icons/Entypo';
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+const Tab = createBottomTabNavigator();
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
-      }}>
-      <Tabs.Screen
+    <Tab.Navigator>
+      <Tab.Screen
         name="index"
+        component={ContactsScreen}
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Chat Contacts',
+          tabBarIcon: ({ color }) => <FontAwesome5 size={28} name="history" color={color} />,
         }}
       />
-      <Tabs.Screen
-        name="explore"
+      <Tab.Screen
+        name="chat"
+        component={ChatScreen}
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Conversation',
+          tabBarIcon: ({ color }) => <Entypo size={28} name="chat" color={color} />,
         }}
       />
-    </Tabs>
+    </Tab.Navigator>
   );
 }
